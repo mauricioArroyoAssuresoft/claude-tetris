@@ -46,7 +46,8 @@ jobs:
                - **Causa probable**: hipótesis basada en el código.
                - **Pasos sugeridos para la solución**: lista concreta para quien implemente el fix.
                - **Información faltante**: qué datos pedir al autor, si aplica.
-            5. El comentario DEBE empezar con la línea `<!-- claude-triage -->`.
+            5. El comentario DEBE estar en formato Markdown compatible con GitHub (GFM): usa encabezados (##), **negritas**, listas con `-` o `1.`, bloques de código con ``` y lenguaje (```js), `código inline` para archivos y funciones, y enlaces/referencias válidos (#123). No uses HTML salvo el marcador requerido.
+               El comentario DEBE empezar con la línea `<!-- claude-triage -->`.
                Busca antes si ya existe un comentario con ese marcador
                (`gh api repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/comments`).
                Si existe, actualízalo con `gh api -X PATCH repos/${{ github.repository }}/issues/comments/<id> -f body=...`.
